@@ -1,0 +1,128 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-amiri: "Amiri", serif;
+  --font-serif: "Fraunces", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-islamic-emerald: #064e3b;
+  --color-islamic-mint: #065f46;
+  --color-islamic-gold: #d4af37;
+  --color-islamic-sand: #fdfbf7;
+  --color-bg-dark: #022c22;
+  --color-surface-dark: #064e3b;
+}
+
+:root {
+  --background: #fdfbf7;
+  /* Parchment Warm */
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --primary: #064e3b;
+  /* Emerald */
+  --primary-foreground: #fdfbf7;
+  --secondary: #d4af37;
+  /* Gold */
+  --secondary-foreground: #1c1917;
+  --accent: #d4af37;
+  --muted: #f5f5f4;
+  --border: #e7e5e4;
+  scroll-behavior: smooth;
+}
+
+.dark {
+  --background: #022c22;
+  /* Midnight Moss */
+  --foreground: #fdfbf7;
+  --card: #064e3b;
+  --card-foreground: #fdfbf7;
+  --primary: #d4af37;
+  /* Gold primary in dark mode */
+  --primary-foreground: #022c22;
+  --secondary: #065f46;
+  --secondary-foreground: #fdfbf7;
+  --accent: #d4af37;
+  --muted: #064e3b;
+  --border: #065f46;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+}
+
+.arabic-text {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-islamic-gold/30 rounded-full hover:bg-islamic-gold/50 transition-colors;
+}
+
+/* Islamic Geometric Pattern */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M40 0l10 30h30L55 50l10 30-25-20-25 20 10-30L0 30h30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-emerald-950/40 backdrop-blur-md border border-islamic-emerald/10 dark:border-islamic-gold/10 rounded-3xl shadow-xl;
+}
+
+.gold-gradient {
+  @apply bg-gradient-to-br from-islamic-gold via-yellow-500 to-amber-600;
+}
+
+.emerald-gradient {
+  @apply bg-gradient-to-br from-islamic-emerald to-emerald-900;
+}
+
+.majestic-text {
+  @apply bg-gradient-to-r from-islamic-emerald via-islamic-mint to-islamic-emerald dark:from-islamic-gold dark:via-yellow-400 dark:to-islamic-gold bg-clip-text text-transparent;
+}
+
+/* Section highlights */
+.highlight-row {
+  @apply bg-islamic-gold/5 dark:bg-islamic-gold/5 border-l-4 border-islamic-gold;
+}
+
+.manuscript-card {
+  background-color: #fdfbf7 !important;
+  color: #1c1917 !important;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.05), 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(6, 78, 59, 0.1) !important;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.manuscript-card .arabic-text {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+.manuscript-card .text-white\/40,
+.manuscript-card .text-white\/50,
+.manuscript-card .text-slate-100 {
+  color: rgba(6, 78, 59, 0.7) !important;
+}
